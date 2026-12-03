@@ -1,18 +1,16 @@
 // src/components/FloatingChat.jsx
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaTelegramPlane, FaHeadset } from "react-icons/fa";
+import { FaHeadset, FaWhatsapp } from "react-icons/fa";
 
 const FloatingChat = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [showOptions, setShowOptions] = useState(false);
 
-  // Telegram Configuration
-  const telegramUsername = "waveverify54"; // Your Telegram username
-  const telegramUrl = `https://t.me/${telegramUsername}`;
+  const whatsappUrl = "https://chat.whatsapp.com/HPT5a2mtvgQExF3V7rpJXg";
 
-  const handleTelegram = () => {
-    window.open(telegramUrl, "_blank");
+  const handleWhatsApp = () => {
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     setIsOpen(false);
     setShowOptions(false);
   };
@@ -153,15 +151,15 @@ const FloatingChat = () => {
               {/* Content */}
               <div className="p-6">
                 <p className="text-gray-300 text-center leading-relaxed mb-2">
-                  👋 Welcome to wave verify Support!
+                  👋 Welcome to Wave Verify Support!
                   <br />
-                  How would you like to connect with us? click the button below 👇.
+                  Chat with us on WhatsApp or call our support line.
                 </p>
 
-                {/* Telegram Option */}
+                {/* WhatsApp support option */}
                 <div className="space-y-4">
                   <motion.button
-                    onClick={handleTelegram}
+                    onClick={handleWhatsApp}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     className="
@@ -182,16 +180,22 @@ const FloatingChat = () => {
                     "
                   >
                     <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <FaTelegramPlane className="text-blue-500 text-2xl" />
+                      <FaWhatsapp className="text-green-500 text-2xl" />
                     </div>
                     <div className="flex-1 text-left">
-                      <h4 className="text-white font-semibold">Telegram</h4>
-                      <p className="text-gray-400 text-sm">Instant messaging & updates</p>
+                      <h4 className="text-white font-semibold">WhatsApp</h4>
+                      <p className="text-gray-400 text-sm">Chat with our support team</p>
                     </div>
                     <span className="text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity">
                       →
                     </span>
                   </motion.button>
+                  <a
+                    href="tel:+2347069306828"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                  >
+                    Call support: 0706 930 6828
+                  </a>
                 </div>
 
                 {/* Features */}

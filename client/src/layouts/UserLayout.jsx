@@ -23,8 +23,8 @@ const userNavItems = [
   { label: "Numbers and Services", to: "/f/numbers", icon: Phone },
   { label: "OTP Inbox", to: "/f/otp-box", icon: Inbox },
   {
-    label: "Telegram Community",
-    externalUrl: "https://t.me/waveverifylogs",
+    label: "WhatsApp Community",
+    externalUrl: "https://chat.whatsapp.com/HPT5a2mtvgQExF3V7rpJXg",
     icon: MessageCircle,
   },
   { label: "Deposits History", to: "/f/deposits", icon: CreditCard },
