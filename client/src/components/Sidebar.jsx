@@ -1,7 +1,7 @@
 // components/Sidebar.jsx
 import { NavLink, useNavigate } from "react-router-dom";
 import { LifeBuoy, LogOut } from "lucide-react";
-import imageObject from "../utils/image";
+import BrandLogo from "./BrandLogo.jsx";
 import useAuth from "../store/useAuth";
 
 export default function Sidebar({
@@ -41,22 +41,9 @@ export default function Sidebar({
 
   return (
     <aside className="flex h-full w-72 shrink flex-col border-r border-gold-light/15 bg-black backdrop-blur-xl">
-      <div className="flex h-20 items-center gap-3 px-5">
-        <img
-          src={imageObject.Logo2}
-          alt="Wave Verify"
-          className="h-9 w-13  object-contain"
-        />
-      {
-        userRole === "admin" &&(
-          <div>
-          <p className="bg-gradient-to-r from-gold-light to-gold-dark bg-clip-text text-lg font-bold text-transparent">
-            Wave Verify
-          </p>
-          <p className="text-xs font-medium text-gray-400">{workspaceLabel}</p>
-        </div>
-        )
-      }
+      <div className="sidebar-brand flex h-24 flex-col items-start justify-center gap-1 border-b border-white/10 px-5">
+        <BrandLogo className="h-12 w-[160px] rounded-lg" />
+        <p className="text-xs font-medium text-gray-300">{workspaceLabel}</p>
       </div>
 
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-5">

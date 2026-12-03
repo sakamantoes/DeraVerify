@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
-import imageObject from "../utils/image";
+import BrandLogo from "./BrandLogo.jsx";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -60,43 +60,13 @@ const Navbar = () => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            {/* Logo with Red 3D Animated Globe */}
+            {/* Brand logo */}
             <motion.a
               href="#home"
               whileHover={{ scale: 1.05 }}
               className="flex-shrink-0 cursor-pointer flex items-center gap-2 group"
             >
-              <div className="relative">
-                <motion.div
-                  animate={{ rotate: 360 }}
-                  transition={{
-                    duration: 8,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                  className="w-8 h-8"
-                >
-                   <img src={imageObject.Logo} alt="Logo" className="w-8 h-8 rounded-full" />
-                </motion.div>
-
-                <motion.div
-                  animate={{
-                    scale: [1, 1.3, 1],
-                    opacity: [0.6, 0, 0.6],
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className="absolute inset-0 rounded-full border-2 border-gold-light/50"
-                  style={{ width: "100%", height: "100%" }}
-                />
-              </div>
-
-              <h1 className="text-2xl font-bold bg-gradient-to-r from-gold-light to-gold-dark bg-clip-text text-transparent">
-                Smswinners
-              </h1>
+              <BrandLogo className="h-10 w-36 rounded-md" />
             </motion.a>
 
             {/* Desktop Menu */}
@@ -176,23 +146,8 @@ const Navbar = () => {
                 transition={{ delay: 0.1 }}
                 className="mb-8 text-center"
               >
-                <div className="flex items-center justify-center gap-2 mb-4">
-                  <div className="relative">
-                    <motion.div
-                      animate={{ rotate: 360 }}
-                      transition={{
-                        duration: 8,
-                        repeat: Infinity,
-                        ease: "linear",
-                      }}
-                      className="w-12 h-12"
-                    >
-                     <img src={imageObject.Logo} alt="Logo" className="rounded-full " />
-                    </motion.div>
-                  </div>
-                  <h2 className="text-3xl font-bold bg-gradient-to-r from-gold-light to-gold-dark bg-clip-text text-transparent">
-                    Smswinners
-                  </h2>
+                <div className="mb-4 flex items-center justify-center">
+                  <BrandLogo className="h-14 w-48 rounded-lg" />
                 </div>
                 <p className="text-gray-400 text-sm">
                   Premium Virtual Numbers Platform

@@ -2,7 +2,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Shield, CheckCircle, ArrowRight, Home } from 'lucide-react';
-import imageObject from '../utils/image';
+import BrandLogo from '../components/BrandLogo.jsx';
 
 const TermsAndConditions = () => {
   return (
@@ -23,10 +23,7 @@ const TermsAndConditions = () => {
       <header className="sticky top-0 z-50 border-b border-[#C9A24B]/25 bg-[#0A0908]/85 backdrop-blur-lg">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <Link to="/" className="flex items-center gap-2">
-          <img src={imageObject.Logo2} alt="wave verify" className='w-[70px]' />
-            <span className="font-bold text-lg tracking-wide text-[#F5EFE0]" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
-              Wave Verify
-            </span>
+            <BrandLogo className="h-10 w-32 rounded-md" />
           </Link>
           <Link to="/" className="text-[#9B948A] hover:text-[#F0CB6E] transition-colors text-sm flex items-center gap-2">
             <Home className="h-4 w-4" />

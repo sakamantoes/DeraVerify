@@ -10,9 +10,9 @@ import {
 } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
-import imageObject from "../utils/image";
 import { resetPassword } from "../service/auth.js";
 import ThemeToggle from "../components/ThemeToggle.jsx";
+import AuthBrand from "../components/AuthBrand.jsx";
 
 const ResetPassword = () => {
   const navigate = useNavigate();
@@ -102,13 +102,9 @@ const ResetPassword = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="auth-page relative isolate flex min-h-screen items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
       <ThemeToggle className="fixed right-4 top-4 z-[100] sm:right-6 sm:top-6" />
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-radial from-gold-light/10 via-transparent to-transparent" />
-        <div className="absolute top-20 right-10 w-72 h-72 bg-gold-light/20 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-20 left-10 w-96 h-96 bg-gold-600/10 rounded-full blur-3xl animate-pulse delay-1000" />
-      </div>
+      <div className="auth-network absolute inset-0" aria-hidden="true" />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -117,18 +113,7 @@ const ResetPassword = () => {
         className="max-w-md w-full space-y-8 relative z-10"
       >
         <div className="text-center">
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 0.5 }}
-            className="mx-auto w-20 h-20 bg-gradient-to-br from-white to-white rounded-2xl flex items-center justify-center mb-6 shadow-xl"
-          >
-            <img
-              src={imageObject.Logo}
-              alt="Logo"
-              className="w-20 h-20 rounded-full"
-            />
-          </motion.div>
+          <AuthBrand />
           <h2 className="text-3xl font-bold text-white">Reset Password</h2>
           <p className="mt-2 text-gray-400">Create a new password</p>
         </div>

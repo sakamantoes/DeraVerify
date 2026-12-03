@@ -34,8 +34,8 @@ import {
   Minus,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import imageObject from "../utils/image";
 import ThemeToggle from "../components/ThemeToggle.jsx";
+import BrandLogo from "../components/BrandLogo.jsx";
 
 /* ------------------------------------------------------------------ */
 /*  Data (unchanged)                                                   */
@@ -501,7 +501,7 @@ const TiltHeroCard = React.memo(() => {
             <div className="flex items-center gap-2.5">
               <div
                 className="h-7 w-9 rounded-[5px] shadow-[0_0_20px_rgba(201,162,75,0.4)]"
-                style={{ background: "linear-gradient(135deg, #F0CB6E, #C9A24B 55%, #7A6530)" }}
+                style={{ background: "linear-gradient(135deg, #93C5FD, #3A76EF 55%, #1E40AF)" }}
               />
               <span className="font-display text-sm tracking-wide text-[#F5EFE0]">Wave Verify</span>
             </div>
@@ -707,7 +707,7 @@ const HomePage = () => {
         .no-scrollbar::-webkit-scrollbar { display: none; }
 
         .gradient-text {
-          background: linear-gradient(120deg, #FBE7A6 0%, #F0CB6E 35%, #C9A24B 70%, #F0CB6E 100%);
+          background: linear-gradient(120deg, #BFDBFE 0%, #FFFFFF 35%, #60A5FA 70%, #FFFFFF 100%);
           background-size: 200% auto;
           -webkit-background-clip: text; background-clip: text;
           -webkit-text-fill-color: transparent;
@@ -755,17 +755,17 @@ const HomePage = () => {
       {/* Scroll progress */}
       <motion.div
         style={{ scaleX: progress }}
-        className="fixed left-0 right-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-[#7A6530] via-[#F0CB6E] to-[#C9A24B]"
+        className="fixed left-0 right-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-[#1E40AF] via-[#60A5FA] to-[#3A76EF]"
       />
 
       {/* Background */}
       <div className="pointer-events-none fixed inset-0 z-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(201,162,75,0.16),transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(58,118,239,0.22),transparent_70%)]" />
         <div
-          className="absolute inset-0 opacity-[0.07]"
+          className="absolute inset-0 opacity-[0.14]"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(201,162,75,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(201,162,75,0.5) 1px, transparent 1px)",
+              "linear-gradient(rgba(255,255,255,0.42) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.42) 1px, transparent 1px)",
             backgroundSize: "64px 64px",
             maskImage: "radial-gradient(ellipse 70% 60% at 50% 20%, #000 20%, transparent 75%)",
             WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 20%, #000 20%, transparent 75%)",
@@ -795,11 +795,7 @@ const HomePage = () => {
           <div className="flex items-center justify-between px-4 py-2.5 sm:px-5">
             <div className="nav-logo-shell shrink-0 overflow-hidden rounded-lg border border-[#C9A24B]/25 bg-black">
               <a href="#top" className="flex items-center">
-                <img
-                  src={imageObject.Logo2}
-                  alt="Wave Verify Logo"
-                  className="nav-logo-image h-9 w-auto max-w-[110px] object-contain px-2 py-1 sm:h-11 sm:max-w-[130px]"
-                />
+                <BrandLogo alt="Wave Verify home" className="nav-logo-image h-12 w-[150px] sm:w-[170px]" />
               </a>
             </div>
 
@@ -1091,7 +1087,7 @@ const HomePage = () => {
       </section>
 
       {/* Features */}
-      <section id="features" className="relative z-10 bg-[#131110]/60 px-5 py-16 sm:px-6 md:py-28">
+      <section id="features" className="landing-blue-section relative z-10 bg-[#131110]/60 px-5 py-16 sm:px-6 md:py-28">
         <div className="mx-auto max-w-7xl">
           <SectionHead eyebrow="Platform" title="Built like infrastructure, not a trick." center={false} />
           <Reveal>
@@ -1255,18 +1251,18 @@ const HomePage = () => {
       {/* CTA */}
       <section className="relative z-10 px-5 py-16 sm:px-6 md:py-28">
         <Reveal>
-          <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-[#C9A24B]/30 bg-gradient-to-br from-[#161210] to-[#1C1712] px-6 py-16 text-center sm:px-10 md:py-24">
+          <div className="landing-cta relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-[#C9A24B]/30 bg-gradient-to-br from-[#161210] to-[#1C1712] px-6 py-16 text-center sm:px-10 md:py-24">
             <div
               className="pointer-events-none absolute inset-0 opacity-[0.12]"
               style={{
                 backgroundImage:
-                  "linear-gradient(rgba(201,162,75,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(201,162,75,0.6) 1px, transparent 1px)",
+                  "linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px)",
                 backgroundSize: "40px 40px",
                 maskImage: "radial-gradient(ellipse at center, #000 10%, transparent 70%)",
                 WebkitMaskImage: "radial-gradient(ellipse at center, #000 10%, transparent 70%)",
               }}
             />
-            <div className="pointer-events-none absolute -top-28 left-1/2 h-72 w-[640px] max-w-full -translate-x-1/2 rounded-full bg-[#C9A24B]/25 blur-3xl" />
+            <div className="pointer-events-none absolute -top-28 left-1/2 h-72 w-[640px] max-w-full -translate-x-1/2 rounded-full bg-[#3A76EF]/25 blur-3xl" />
             <div className="relative">
               <h2 className="mx-auto max-w-3xl font-display text-[clamp(2rem,5.5vw,3.75rem)] leading-[1.05] tracking-[-0.03em]">
                 Ready to verify anything, anywhere?
@@ -1293,11 +1289,7 @@ const HomePage = () => {
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-12">
           <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2.5">
-              <div
-                className="h-6 w-8 rounded-[3px]"
-                style={{ background: "linear-gradient(135deg, #F0CB6E, #C9A24B 55%, #7A6530)" }}
-              />
-              <span className="font-display text-lg">Wave Verify</span>
+              <BrandLogo className="h-12 w-40 rounded-md" />
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#9B948A] font-body">
               Real, carrier-verified numbers for OTP delivery across 150+ countries.
