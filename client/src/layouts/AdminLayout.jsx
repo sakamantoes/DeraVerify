@@ -84,8 +84,9 @@ const AdminLayout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("authToken");
     localStorage.removeItem("smswinner_token");
+    const selectedTheme = localStorage.getItem("smswinners-theme");
     localStorage.clear();
-
+    if (selectedTheme) localStorage.setItem("smswinners-theme", selectedTheme);
     // Clear sessionStorage
     sessionStorage.removeItem("user");
     sessionStorage.removeItem("token");

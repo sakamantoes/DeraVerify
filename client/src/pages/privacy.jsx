@@ -3,6 +3,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Shield, CheckCircle, ArrowRight, Home, Lock, User, Eye, Cookie } from 'lucide-react';
 import BrandLogo from '../components/BrandLogo.jsx';
+import ThemeToggle from '../components/ThemeToggle.jsx';
 
 const Privacy = () => {
   return (
@@ -25,10 +26,13 @@ const Privacy = () => {
           <Link to="/" className="flex items-center gap-2">
             <BrandLogo className="h-10 w-32 rounded-md" />
           </Link>
-          <Link to="/" className="text-[#9B948A] hover:text-[#F0CB6E] transition-colors text-sm flex items-center gap-2">
-            <Home className="h-4 w-4" />
-            Back to Home
-          </Link>
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <Link to="/" className="text-[#9B948A] hover:text-[#F0CB6E] transition-colors text-sm flex items-center gap-2">
+              <Home className="h-4 w-4" />
+              Back to Home
+            </Link>
+          </div>
         </div>
       </header>
 

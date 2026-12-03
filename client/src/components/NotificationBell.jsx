@@ -1,11 +1,9 @@
 // components/NotificationBell.jsx
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { 
   Bell, 
   CheckCheck, 
   Trash2, 
-  X, 
   Loader2,
   Mail,
   AlertCircle,
@@ -18,7 +16,6 @@ import {
 import { useNotifications } from '../service/notificationApi.js';
 
 const NotificationBell = () => {
-  const navigate = useNavigate();
   const { 
     notifications, 
     unreadCount, 
@@ -47,8 +44,19 @@ const NotificationBell = () => {
         setShowAllNotifications(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('pointerdown', handleClickOutside);
+    return () => document.removeEventListener('pointerdown', handleClickOutside);
+  }, []);
+
+  useEffect(() => {
+    const handleEscape = (event) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        setShowAllNotifications(false);
+      }
+    };
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
   }, []);
 
   // Get notification icon based on type
@@ -57,7 +65,7 @@ const NotificationBell = () => {
       case 'success':
         return <CheckCircle2 size={16} className="text-emerald-400" />;
       case 'error':
-        return <XCircle size={16} className="text-gold-light" />;
+        return <XCircle size={16} className="text-rose-400" />;
       case 'warning':
         return <AlertCircle size={16} className="text-amber-400" />;
       case 'info':
@@ -107,12 +115,15 @@ const NotificationBell = () => {
       {/* Bell Button */}
       <button
         onClick={handleBellClick}
-        className="relative rounded-lg p-2 text-gray-400 transition-all hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-gold-500/50"
+        className="relative rounded-lg p-2 text-gray-400 transition-all hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-400/50"
         aria-label="Notifications"
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
+        aria-controls="notifications-popover"
       >
         <Bell size={20} />
         {unreadCount > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-gold-light text-[10px] font-bold text-white ring-2 ring-white">
+          <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-[10px] font-bold text-white ring-2 ring-white">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
@@ -120,10 +131,9 @@ const NotificationBell = () => {
 
       {/* Dropdown */}
       {isOpen && (
-        <div className="absolute right-[-45px] mt-2 z-[9999] w-[380px] max-w-[calc(100vw-2rem)] animate-in fade-in slide-in-from-top-2 duration-200">
-          <div className="overflow-hidden rounded-xl border border-white/10 bg-black shadow-2xl backdrop-blur-sm">
+        <div id="notifications-popover" role="dialog" aria-label="Notifications" className="notification-popover animate-in fade-in slide-in-from-top-2 z-[60] overflow-hidden">
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-white/10 bg-black/50 px-4 py-3">
+            <div className="notification-popover-head flex items-center justify-between border-b border-white/10 px-4 py-3">
               <div className="flex items-center gap-2">
                 {showAllNotifications ? (
                   <button
@@ -133,18 +143,18 @@ const NotificationBell = () => {
                     <ArrowLeft size={16} />
                   </button>
                 ) : (
-                  <Bell size={16} className="text-gold-light" />
+                  <Bell size={16} className="text-blue-400" />
                 )}
                 <h3 className="text-sm font-semibold text-white">
                   {showAllNotifications ? "All Notifications" : "Notifications"}
                 </h3>
                 {unreadCount > 0 && !showAllNotifications && (
-                  <span className="rounded-full bg-gold-500/20 px-1.5 py-0.5 text-[10px] font-medium text-gold-light">
+                  <span className="rounded-full bg-blue-500/15 px-1.5 py-0.5 text-[10px] font-medium text-blue-300">
                     {unreadCount} new
                   </span>
                 )}
                 {showAllNotifications && unreadCount > 0 && (
-                  <span className="rounded-full bg-gold-500/20 px-1.5 py-0.5 text-[10px] font-medium text-gold-light">
+                  <span className="rounded-full bg-blue-500/15 px-1.5 py-0.5 text-[10px] font-medium text-blue-300">
                     {unreadCount} unread
                   </span>
                 )}
@@ -162,15 +172,11 @@ const NotificationBell = () => {
 
             {/* Notifications List with animated height */}
             <div 
-              className={`transition-all duration-500 ease-in-out overflow-y-auto ${
-                showAllNotifications 
-                  ? 'max-h-[600px] opacity-100' 
-                  : 'max-h-[400px] opacity-100'
-              }`}
+              className={`notification-list transition-all duration-300 ease-in-out overflow-y-auto ${showAllNotifications ? 'is-expanded' : ''}`}
             >
               {loading ? (
                 <div className="flex items-center justify-center py-8">
-                  <Loader2 size={24} className="animate-spin text-gold-light" />
+                  <Loader2 size={24} className="animate-spin text-blue-400" />
                 </div>
               ) : notifications.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-8 px-4 text-center">
@@ -183,8 +189,8 @@ const NotificationBell = () => {
                   {notifications.map((notification, index) => (
                     <div
                       key={notification._id}
-                      className={`group relative px-4 py-3 transition-all duration-300 hover:bg-white/5 ${
-                        !notification.read ? 'bg-gold-500/5' : ''
+                      className={`group relative px-4 py-3 transition-all duration-200 hover:bg-white/5 ${
+                        !notification.read ? 'notification-unread' : ''
                       } animate-in slide-in-from-left fade-in`}
                       style={{ 
                         animationDelay: showAllNotifications ? `${index * 50}ms` : '0ms',
@@ -207,7 +213,7 @@ const NotificationBell = () => {
                             </h4>
                             <button
                               onClick={() => handleDelete(notification._id)}
-                              className="opacity-0 transition-opacity group-hover:opacity-100 rounded p-0.5 text-gray-500 hover:text-gold-light"
+                              className="notification-action rounded p-0.5 text-gray-500 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 hover:text-blue-400"
                               aria-label="Delete"
                             >
                               <Trash2 size={12} />
@@ -224,7 +230,7 @@ const NotificationBell = () => {
                             {!notification.read && (
                               <button
                                 onClick={() => handleMarkAsRead(notification._id)}
-                                className="text-[10px] font-medium text-gold-light hover:text-gold-300 transition-colors"
+                                className="notification-action text-[10px] font-medium text-blue-400 hover:text-blue-300 transition-colors"
                               >
                                 Mark as read
                               </button>
@@ -235,7 +241,7 @@ const NotificationBell = () => {
                       
                       {/* Unread indicator */}
                       {!notification.read && (
-                        <div className="absolute left-0 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-gold-500" />
+                        <div className="absolute left-0 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-blue-400" />
                       )}
                     </div>
                   ))}
@@ -245,7 +251,7 @@ const NotificationBell = () => {
 
             {/* Footer */}
             {notifications.length > 0 && (
-              <div className="border-t border-white/10 bg-black/30 px-4 py-2 text-center transition-all duration-300">
+              <div className="notification-popover-foot border-t border-white/10 px-4 py-2 text-center transition-all duration-300">
                 {!showAllNotifications ? (
                   <button
                     onClick={handleViewAll}
@@ -259,7 +265,7 @@ const NotificationBell = () => {
                     <span>Unread: {unreadCount}</span>
                     <button
                       onClick={handleBack}
-                      className="text-gold-light hover:text-gold-300 transition-colors"
+                      className="notification-action text-blue-400 hover:text-blue-300 transition-colors"
                     >
                       Show less
                     </button>
@@ -267,7 +273,6 @@ const NotificationBell = () => {
                 )}
               </div>
             )}
-          </div>
         </div>
       )}
     </div>

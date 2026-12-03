@@ -315,7 +315,7 @@ const Magnetic = React.memo(({ children, className = "" }) => {
 
 const PrimaryBtn = ({ children, className = "" }) => (
   <span
-    className={`group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-b from-[#F0CB6E] to-[#C9A24B] px-7 py-3.5 text-sm font-semibold text-[#0A0908] shadow-[0_8px_30px_-8px_rgba(201,162,75,0.7),inset_0_1px_0_rgba(255,255,255,0.5)] transition-all hover:shadow-[0_12px_40px_-6px_rgba(240,203,110,0.8),inset_0_1px_0_rgba(255,255,255,0.6)] font-body ${className}`}
+    className={`landing-cta group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_-8px_rgba(58,118,239,0.55),inset_0_1px_0_rgba(255,255,255,0.16)] transition-all hover:shadow-[0_12px_40px_-6px_rgba(96,165,250,0.58),inset_0_1px_0_rgba(255,255,255,0.2)] font-body ${className}`}
   >
     <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
     <span className="relative inline-flex items-center gap-2">{children}</span>
@@ -431,8 +431,8 @@ const LedgerTicker = React.memo(() => {
           </div>
         ))}
       </div>
-      <div className="pointer-events-none absolute inset-x-0 top-14 z-10 h-14 bg-gradient-to-b from-[#0F0D0C] to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 bg-gradient-to-t from-[#0F0D0C] to-transparent" />
+      <div className="ledger-fade-top pointer-events-none absolute inset-x-0 top-14 z-10 h-14" />
+      <div className="ledger-fade-bottom pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20" />
     </div>
   );
 });
@@ -696,10 +696,10 @@ const HomePage = () => {
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-[#0A0908] text-[#F5EFE0] font-body">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
         .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; }
-        .font-body { font-family: 'Inter', system-ui, sans-serif; font-weight: 400; }
+        .font-body { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 400; }
         .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
         html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
         * { -webkit-tap-highlight-color: transparent; }
@@ -818,7 +818,7 @@ const HomePage = () => {
               </Link>
               <Magnetic>
                 <Link to="/signup">
-                  <button className="rounded-lg bg-gradient-to-b from-[#F0CB6E] to-[#C9A24B] px-5 py-2.5 text-sm font-semibold text-[#0A0908] shadow-[0_6px_20px_-6px_rgba(201,162,75,0.7)] transition-transform hover:scale-105">
+                  <button className="landing-cta rounded-lg px-5 py-2.5 text-sm font-semibold text-white shadow-[0_6px_20px_-6px_rgba(58,118,239,0.48)] transition-transform hover:scale-105">
                     Get a number
                   </button>
                 </Link>
@@ -862,7 +862,7 @@ const HomePage = () => {
                     Sign in
                   </Link>
                   <Link to="/signup" onClick={closeNav}>
-                    <button className="mt-2 w-full rounded-xl bg-gradient-to-b from-[#F0CB6E] to-[#C9A24B] px-4 py-3 text-center font-semibold text-[#0A0908]">
+                    <button className="landing-cta mt-2 w-full rounded-xl px-4 py-3 text-center font-semibold text-white shadow-[0_6px_20px_-6px_rgba(58,118,239,0.42)]">
                       Get a number
                     </button>
                   </Link>

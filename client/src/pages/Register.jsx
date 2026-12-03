@@ -180,7 +180,7 @@ const Register = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
-          className="bg-[#131110] rounded-2xl p-8 space-y-6 border border-[#C9A24B]/20"
+          className="auth-form-card rounded-2xl p-6 space-y-6 sm:p-8"
         >
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Username Field */}

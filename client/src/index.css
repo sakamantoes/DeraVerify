@@ -1,5 +1,5 @@
 /* src/index.css */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -11,7 +11,7 @@
   }
   body {
     @apply bg-black text-white;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
     font-weight: 400;
     font-size: 18px;
     line-height: 29px;
@@ -52,7 +52,7 @@
 
   /* Body font class */
   .body-font {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
     font-weight: 400;
     font-size: 18px;
     line-height: 29px;
@@ -916,3 +916,146 @@ html[data-theme="light"] .dashboard-action { background: #f9fbff; }
 html[data-theme="light"] .dashboard-action:hover { background: #eff5ff; }
 html[data-theme="light"] .dashboard-notice { color: #1d4ed8; background: #eff6ff; }
 html[data-theme="light"] .dashboard-primary-action { color: #ffffff !important; }
+
+/* Keep the sidebar's display and metadata typefaces consistent across every route. */
+html body,
+html body *:not(code):not(pre) {
+  font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif !important;
+}
+
+html body .font-mono,
+html body code,
+html body pre,
+html body [style*="JetBrains Mono"] {
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+}
+
+.font-body { font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif !important; }
+
+/* Auth pages use the same polished panel treatment in both themes. */
+.auth-form-card {
+  border: 1px solid rgba(147, 197, 253, .2) !important;
+  border-radius: 1.35rem !important;
+  background: linear-gradient(145deg, rgba(23, 37, 84, .96), rgba(18, 32, 74, .98)) !important;
+  box-shadow: 0 28px 80px rgba(7, 16, 44, .34), inset 0 1px 0 rgba(255,255,255,.055) !important;
+  backdrop-filter: blur(22px);
+}
+
+.auth-page h2 {
+  font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -.035em;
+}
+
+.auth-page input:not([type="checkbox"]) {
+  min-height: 3.15rem;
+  border-radius: .85rem;
+  background: rgba(7, 18, 49, .48) !important;
+}
+
+.auth-page input[type="checkbox"] {
+  accent-color: #3a76ef;
+}
+
+.auth-page button[type="submit"] {
+  min-height: 3.15rem;
+  border-radius: .85rem;
+  background-image: linear-gradient(135deg, #3a76ef, #2563eb) !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, .28) !important;
+}
+
+.auth-brand {
+  display: flex;
+  width: fit-content;
+  height: auto;
+  align-items: center;
+  gap: .85rem;
+  overflow: visible;
+  padding: .55rem 1rem .55rem .6rem;
+  border-radius: 1rem;
+  color: #ffffff;
+  background: rgba(23, 37, 84, .84);
+  box-shadow: 0 12px 34px rgba(7, 16, 44, .22);
+}
+
+.auth-brand .brand-logo-crop {
+  width: 2.9rem;
+  height: 2.9rem;
+  border: 1px solid rgba(191,219,254,.24);
+  border-radius: .75rem;
+}
+
+html[data-theme="light"] .auth-form-card {
+  border-color: rgba(58, 118, 239, .16) !important;
+  background: linear-gradient(145deg, #ffffff, #f6f9ff) !important;
+  box-shadow: 0 28px 70px rgba(30, 58, 138, .13), inset 0 1px 0 #ffffff !important;
+}
+
+html[data-theme="light"] .auth-page input:not([type="checkbox"]) {
+  color: #172554 !important;
+  background: #f8faff !important;
+}
+
+html[data-theme="light"] .auth-brand {
+  color: #ffffff;
+  background: linear-gradient(135deg, #3a76ef, #1e3a8a);
+}
+
+/* Notification popover stays inside the viewport and follows the active theme. */
+.notification-popover {
+  display: flex;
+  flex-direction: column;
+  position: absolute !important;
+  top: calc(100% + .75rem);
+  right: 0;
+  width: min(24rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 6rem);
+  border: 1px solid var(--line-strong);
+  border-radius: 1rem;
+  background: #172554;
+  box-shadow: 0 24px 64px rgba(3, 10, 30, .42);
+}
+
+.notification-popover-head,
+.notification-popover-foot {
+  background: rgba(8, 20, 55, .72);
+}
+
+.notification-list { min-height: 0; max-height: min(60vh, 25rem); flex: 0 1 auto; }
+.notification-list.is-expanded { max-height: min(68vh, 37.5rem); }
+
+html[data-theme="light"] .notification-popover {
+  color: #172554;
+  border-color: rgba(30, 58, 138, .16);
+  background: #ffffff;
+  box-shadow: 0 24px 64px rgba(30, 58, 138, .2);
+}
+
+html[data-theme="light"] .notification-popover-head,
+html[data-theme="light"] .notification-popover-foot {
+  background: #f4f7ff;
+}
+
+html:not([data-theme="light"]) .notification-unread { background: rgba(58, 118, 239, .1); }
+html[data-theme="light"] .notification-unread { background: #eff6ff; }
+html[data-theme="light"] .notification-action { color: #2563eb !important; }
+
+/* The feed's edge fades blend into its actual card surface and leave more rows visible. */
+.ledger-fade-top {
+  top: 3.5rem !important;
+  height: 2.5rem !important;
+  background: linear-gradient(to bottom, #172554 0%, rgba(23, 37, 84, .72) 38%, transparent 100%) !important;
+}
+
+.ledger-fade-bottom {
+  height: 3rem !important;
+  background: linear-gradient(to top, #172554 0%, rgba(23, 37, 84, .58) 38%, transparent 100%) !important;
+}
+
+html[data-theme="light"] .ledger-fade-top {
+  background: linear-gradient(to bottom, #ffffff 0%, rgba(255, 255, 255, .72) 38%, transparent 100%) !important;
+}
+
+html[data-theme="light"] .ledger-fade-bottom {
+  background: linear-gradient(to top, #ffffff 0%, rgba(255, 255, 255, .58) 38%, transparent 100%) !important;
+}
