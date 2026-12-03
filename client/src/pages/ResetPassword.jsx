@@ -12,6 +12,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import imageObject from "../utils/image";
 import { resetPassword } from "../service/auth.js";
+import ThemeToggle from "../components/ThemeToggle.jsx";
 
 const ResetPassword = () => {
   const navigate = useNavigate();
@@ -102,6 +103,7 @@ const ResetPassword = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+      <ThemeToggle className="fixed right-4 top-4 z-[100] sm:right-6 sm:top-6" />
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-radial from-gold-light/10 via-transparent to-transparent" />
         <div className="absolute top-20 right-10 w-72 h-72 bg-gold-light/20 rounded-full blur-3xl animate-pulse" />

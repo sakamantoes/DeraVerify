@@ -18,6 +18,7 @@ import imageObject from "../utils/image";
 import { signup } from "../service/auth";
 import GoogleButton from "../components/GoogleButton";
 import { toast } from "react-toastify";
+import ThemeToggle from "../components/ThemeToggle.jsx";
 
 const Register = () => {
   const navigate = useNavigate();
@@ -158,6 +159,7 @@ const Register = () => {
 
   return (
     <div className="min-h-screen bg-black flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+      <ThemeToggle className="fixed right-4 top-4 z-[100] sm:right-6 sm:top-6" />
       {/* Animated Background */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-radial from-[#C9A24B]/5 via-transparent to-transparent" />

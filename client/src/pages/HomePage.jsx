@@ -35,6 +35,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import imageObject from "../utils/image";
+import ThemeToggle from "../components/ThemeToggle.jsx";
 
 /* ------------------------------------------------------------------ */
 /*  Data (unchanged)                                                   */
@@ -250,12 +251,13 @@ const Reveal = React.memo(({ children, className = "", delay = 0 }) => {
 const Spotlight = ({ children, className = "", glow = "rgba(240,203,110,0.13)" }) => {
   const ref = useRef(null);
   const onMove = (e) => {
+    if (e.pointerType && e.pointerType !== "mouse") return;
     const r = ref.current.getBoundingClientRect();
     ref.current.style.setProperty("--mx", `${e.clientX - r.left}px`);
     ref.current.style.setProperty("--my", `${e.clientY - r.top}px`);
   };
   return (
-    <div ref={ref} onMouseMove={onMove} className={`group relative overflow-hidden ${className}`}>
+    <div ref={ref} onPointerMove={onMove} className={`group relative overflow-hidden ${className}`}>
       <div
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{ background: `radial-gradient(420px circle at var(--mx,50%) var(--my,50%), ${glow}, transparent 60%)` }}
@@ -266,7 +268,7 @@ const Spotlight = ({ children, className = "", glow = "rgba(240,203,110,0.13)" }
 };
 
 const SectionHead = ({ eyebrow, title, sub, center = true, children }) => (
-  <Reveal className={`mb-12 md:mb-16 ${center ? "mx-auto max-w-2xl text-center" : "max-w-xl"}`}>
+  <Reveal className={`mb-10 md:mb-16 ${center ? "mx-auto max-w-2xl text-center" : "max-w-xl"}`}>
     <span className={`inline-flex items-center gap-3 text-sm font-medium text-[#C9A24B] font-body ${center ? "justify-center" : ""}`}>
       <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#C9A24B]" />
       {eyebrow}
@@ -288,6 +290,7 @@ const Magnetic = React.memo(({ children, className = "" }) => {
   const springY = useSpring(y, { stiffness: 120, damping: 14 });
 
   function onMove(e) {
+    if (e.pointerType && e.pointerType !== "mouse") return;
     const r = ref.current.getBoundingClientRect();
     x.set((e.clientX - r.left - r.width / 2) * 0.2);
     y.set((e.clientY - r.top - r.height / 2) * 0.2);
@@ -300,8 +303,8 @@ const Magnetic = React.memo(({ children, className = "" }) => {
   return (
     <motion.div
       ref={ref}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
       style={{ x: springX, y: springY }}
       className={`inline-block ${className}`}
     >
@@ -383,10 +386,10 @@ const LedgerCode = React.memo(() => {
 const LedgerTicker = React.memo(() => {
   const items = [...LEDGER, ...LEDGER];
   return (
-    <div className="relative h-[420px] overflow-hidden rounded-3xl border border-[#C9A24B]/20 bg-[#0F0D0C] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
+    <div className="relative h-[360px] overflow-hidden rounded-3xl sm:h-[420px] border border-[#C9A24B]/20 bg-[#0F0D0C] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
       <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-3 border-b border-[#C9A24B]/15 bg-[#0F0D0C]/90 px-4 py-3.5 backdrop-blur-md sm:px-6">
         <div className="flex items-center gap-3">
-          <div className="flex gap-1.5">
+          <div className="hidden gap-1.5 sm:flex">
             <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/80" />
@@ -455,6 +458,7 @@ const TiltHeroCard = React.memo(() => {
   const rotateY = useTransform(sx, [-120, 120], [-7, 7]);
 
   function onMove(e) {
+    if (e.pointerType && e.pointerType !== "mouse") return;
     const rect = ref.current.getBoundingClientRect();
     x.set(e.clientX - rect.left - rect.width / 2);
     y.set(e.clientY - rect.top - rect.height / 2);
@@ -484,8 +488,8 @@ const TiltHeroCard = React.memo(() => {
 
       <motion.div
         ref={ref}
-        onMouseMove={onMove}
-        onMouseLeave={onLeave}
+        onPointerMove={onMove}
+        onPointerLeave={onLeave}
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         className="relative rounded-3xl border border-[#C9A24B]/35 bg-gradient-to-br from-[#C9A24B]/20 via-[#C9A24B]/5 to-transparent p-1.5 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)]"
         initial={{ opacity: 0, y: 30 }}
@@ -536,6 +540,7 @@ const CountryCard = React.memo(({ c }) => {
   const [style, setStyle] = useState({});
 
   function onMove(e) {
+    if (e.pointerType && e.pointerType !== "mouse") return;
     const r = ref.current.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width - 0.5;
     const py = (e.clientY - r.top) / r.height - 0.5;
@@ -555,19 +560,19 @@ const CountryCard = React.memo(({ c }) => {
     >
       <div
         ref={ref}
-        onMouseMove={onMove}
-        onMouseLeave={onLeave}
+        onPointerMove={onMove}
+        onPointerLeave={onLeave}
         style={style}
         className="transition-transform duration-200 will-change-transform"
       >
-        <Spotlight className="rounded-2xl border border-[#C9A24B]/20 bg-[#131110] p-5 transition-[border-color,box-shadow] duration-300 hover:border-[#C9A24B]/60 hover:shadow-[0_20px_40px_-15px_rgba(201,162,75,0.3)]">
+        <Spotlight className="rounded-2xl border border-[#C9A24B]/20 bg-[#131110] p-4 transition-[border-color,box-shadow] sm:p-5 duration-300 hover:border-[#C9A24B]/60 hover:shadow-[0_20px_40px_-15px_rgba(201,162,75,0.3)]">
           <div className="flex items-center justify-between">
             <span className="text-3xl">{c.flag}</span>
             <span className="rounded-full border border-[#6FCF97]/35 bg-[#6FCF97]/5 px-2 py-0.5 text-[10px] text-[#6FCF97] font-body">
               Live
             </span>
           </div>
-          <p className="mt-4 font-display text-lg leading-tight text-[#F5EFE0]">{c.name}</p>
+          <p className="mt-3 font-display text-base leading-tight text-[#F5EFE0] sm:mt-4 sm:text-lg">{c.name}</p>
           <p className="font-mono text-xs text-[#9B948A]">{c.dial}</p>
           <div className="mt-2 flex flex-wrap items-center gap-x-2 text-xs font-body">
             <span className="text-[#9B948A]">Carrier: {c.carrier || "Multiple"}</span>
@@ -696,7 +701,10 @@ const HomePage = () => {
         .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; }
         .font-body { font-family: 'Inter', system-ui, sans-serif; font-weight: 400; }
         .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
-        html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+        html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
+        * { -webkit-tap-highlight-color: transparent; }
+        .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
 
         .gradient-text {
           background: linear-gradient(120deg, #FBE7A6 0%, #F0CB6E 35%, #C9A24B 70%, #F0CB6E 100%);
@@ -763,20 +771,20 @@ const HomePage = () => {
             WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 20%, #000 20%, transparent 75%)",
           }}
         />
-        <div className="wv-orb1 absolute left-[10%] top-[18%] h-[26rem] w-[26rem] rounded-full bg-[#C9A24B]/[0.07] blur-3xl" />
-        <div className="wv-orb2 absolute bottom-[15%] right-[8%] h-[22rem] w-[22rem] rounded-full bg-[#C9A24B]/[0.06] blur-3xl" />
+        <div className="wv-orb1 absolute hidden md:block left-[10%] top-[18%] h-[26rem] w-[26rem] rounded-full bg-[#C9A24B]/[0.07] blur-3xl" />
+        <div className="wv-orb2 absolute hidden md:block bottom-[15%] right-[8%] h-[22rem] w-[22rem] rounded-full bg-[#C9A24B]/[0.06] blur-3xl" />
         {particles.map((p) => (
           <div
             key={p.id}
-            className="wv-particle absolute h-1 w-1 rounded-full bg-[#F0CB6E]"
+            className="wv-particle absolute hidden sm:block h-1 w-1 rounded-full bg-[#F0CB6E]"
             style={{ left: `${p.left}%`, top: `${p.top}%`, animationDelay: `${p.delay}s`, animationDuration: `${p.duration}s` }}
           />
         ))}
-        <div className="wv-noise absolute inset-0 opacity-[0.07]" />
+        <div className="wv-noise absolute inset-0 hidden opacity-[0.07] sm:block" />
       </div>
 
       {/* Nav */}
-      <header className="sticky top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      <header className="sticky top-0 z-50 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6 sm:pt-4">
         <div
           className={`mx-auto max-w-7xl rounded-2xl border transition-all duration-300 ${
             scrolled || navOpen
@@ -785,16 +793,15 @@ const HomePage = () => {
           }`}
         >
           <div className="flex items-center justify-between px-4 py-2.5 sm:px-5">
-            <div className="nav-logo-shell overflow-hidden rounded-lg border border-[#C9A24B]/25">
+            <div className="nav-logo-shell shrink-0 overflow-hidden rounded-lg border border-[#C9A24B]/25 bg-black">
               <a href="#top" className="flex items-center">
-              <img
-                src={imageObject.Logo2}
-                alt="Wave Verify Logo"
-                className="nav-logo-image h-11 w-auto max-w-[130px] px-2 py-1 object-contain"
-              />
+                <img
+                  src={imageObject.Logo2}
+                  alt="Wave Verify Logo"
+                  className="nav-logo-image h-9 w-auto max-w-[110px] object-contain px-2 py-1 sm:h-11 sm:max-w-[130px]"
+                />
               </a>
             </div>
-           
 
             <nav className="hidden items-center gap-1 text-[15px] text-[#9B948A] md:flex font-body">
               {[
@@ -822,14 +829,17 @@ const HomePage = () => {
               </Magnetic>
             </div>
 
-            <button
-              className="rounded-lg p-2 text-white transition-colors hover:bg-white/5 md:hidden"
-              onClick={() => setNavOpen((o) => !o)}
-              aria-label="Toggle menu"
-              aria-expanded={navOpen}
-            >
-              {navOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
+            <div className="flex items-center gap-2 md:contents">
+              <ThemeToggle />
+              <button
+                className="rounded-lg p-2.5 text-white transition-colors hover:bg-white/5 md:hidden"
+                onClick={() => setNavOpen((o) => !o)}
+                aria-label="Toggle menu"
+                aria-expanded={navOpen}
+              >
+                {navOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              </button>
+            </div>
           </div>
 
           <AnimatePresence>
@@ -839,7 +849,7 @@ const HomePage = () => {
                 animate={{ height: "auto", opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
                 transition={{ duration: 0.25 }}
-                className="overflow-hidden border-t border-[#C9A24B]/20 md:hidden"
+                className="max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-[#C9A24B]/20 md:hidden"
               >
                 <div className="flex flex-col gap-1 px-4 py-4 text-base text-[#9B948A] font-body">
                   {[
@@ -868,14 +878,14 @@ const HomePage = () => {
       </header>
 
       {/* Hero */}
-      <section id="top" className="landing-hero relative z-10 px-5 pb-20 pt-12 sm:px-6 sm:pt-16 lg:pb-32 lg:pt-24">
-        <div className="landing-hero-inner mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
-          <div className="text-center lg:text-left">
+      <section id="top" className="landing-hero relative z-10 px-3 pb-14 pt-6 sm:px-6 sm:pb-20 sm:pt-12 lg:flex lg:min-h-[calc(100svh-5.5rem)] lg:items-center lg:pb-20 lg:pt-10">
+        <div className="landing-hero-inner mx-auto grid w-full max-w-7xl items-center gap-12 rounded-3xl px-4 py-6 sm:px-8 sm:py-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10 lg:px-8 lg:py-12">
+          <div className="min-w-0 text-center lg:text-left">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="mb-7 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-[#C9A24B]/35 bg-[#C9A24B]/[0.06] px-4 py-1.5 text-xs text-[#F0CB6E] font-body backdrop-blur-sm sm:text-sm"
+              className="mb-7 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-[#C9A24B]/35 bg-[#C9A24B]/[0.06] px-3 py-1.5 text-[11px] leading-snug text-[#F0CB6E] font-body backdrop-blur-sm sm:px-4 sm:text-sm"
             >
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#6FCF97] opacity-75" />
@@ -888,7 +898,7 @@ const HomePage = () => {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display text-[clamp(2.6rem,8.2vw,5.4rem)] leading-[1.02] tracking-[-0.035em]"
+              className="font-display text-[clamp(2rem,8.5vw,4rem)] leading-[1.04] tracking-[-0.035em] lg:text-[clamp(2.5rem,4.1vw,3.9rem)]"
             >
               Numbers the world <br className="hidden sm:block" />
               <span className="gradient-text">answers to.</span>
@@ -930,7 +940,7 @@ const HomePage = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.5 }}
-              className="mx-auto mt-12 grid max-w-md grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-white/[0.02] py-5 backdrop-blur-sm lg:mx-0"
+              className="mx-auto mt-10 grid max-w-md grid-cols-3 sm:mt-12 divide-x divide-white/10 rounded-2xl border border-white/10 bg-white/[0.02] py-5 backdrop-blur-sm lg:mx-0"
             >
               {[
                 ["99.9%", "Delivery rate"],
@@ -938,14 +948,14 @@ const HomePage = () => {
                 ["150+", "Countries"],
               ].map(([v, l]) => (
                 <div key={l} className="px-2 text-center sm:px-4 lg:text-left">
-                  <p className="font-display text-2xl text-[#F0CB6E] sm:text-3xl">{v}</p>
+                  <p className="font-display text-xl text-[#F0CB6E] sm:text-3xl">{v}</p>
                   <p className="mt-1 text-[11px] text-[#9B948A] font-body sm:text-xs">{l}</p>
                 </div>
               ))}
             </motion.div>
           </div>
 
-          <div className="px-2 sm:px-0">
+          <div className="min-w-0 px-3 pb-8 pt-2 sm:px-0 lg:pb-6">
             <TiltHeroCard />
           </div>
         </div>
@@ -1043,18 +1053,19 @@ const HomePage = () => {
           <Reveal delay={0.1}>
             <GlassCard>
               <div className="overflow-x-auto px-2 py-2 sm:px-6 sm:py-4">
-                <table className="w-full min-w-[460px]">
+                <table className="w-full table-fixed">
+                  <colgroup><col className="w-[52%]" /><col className="w-[24%]" /><col className="w-[24%]" /></colgroup>
                   <thead>
                     <tr className="border-b border-[#C9A24B]/20">
-                      <th className="py-5 pl-3 text-left text-sm font-medium text-[#9B948A] font-body">Feature</th>
-                      <th className="rounded-t-xl bg-[#C9A24B]/10 py-5 text-center font-display text-base text-[#F0CB6E]">Wave Verify</th>
-                      <th className="py-5 pr-3 text-center text-sm font-medium text-[#9B948A] font-body">Other providers</th>
+                      <th className="py-4 pl-2 text-left text-xs font-medium sm:py-5 sm:pl-3 sm:text-sm text-[#9B948A] font-body">Feature</th>
+                      <th className="rounded-t-xl bg-[#C9A24B]/10 py-4 text-center font-display text-sm text-[#F0CB6E] sm:py-5 sm:text-base">Wave Verify</th>
+                      <th className="px-1 py-4 text-center text-xs font-medium sm:py-5 sm:pr-3 sm:text-sm text-[#9B948A] font-body">Other providers</th>
                     </tr>
                   </thead>
                   <tbody>
                     {COMPARISON.map((item) => (
                       <tr key={item.feature} className="border-b border-white/5 transition-colors last:border-b-0 hover:bg-white/[0.03]">
-                        <td className="py-4 pl-3 text-sm text-[#F5EFE0] font-body sm:text-[15px]">{item.feature}</td>
+                        <td className="py-3.5 pl-2 pr-2 text-[13px] leading-snug text-[#F5EFE0] font-body sm:py-4 sm:pl-3 sm:text-[15px]">{item.feature}</td>
                         <td className="bg-[#C9A24B]/[0.06] py-4 text-center">
                           {item.us ? (
                             <CheckCircle2 className="inline h-5 w-5 text-[#6FCF97]" />
@@ -1126,7 +1137,7 @@ const HomePage = () => {
             </Link>
           </Reveal>
 
-          <Reveal className="-mx-5 mb-8 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+          <Reveal className="no-scrollbar -mx-5 mb-8 overflow-x-auto px-5 sm:mx-0 sm:px-0">
             <div className="inline-flex gap-1 rounded-full border border-[#C9A24B]/20 bg-[#131110] p-1">
               {REGIONS.map((r) => (
                 <button
@@ -1149,7 +1160,7 @@ const HomePage = () => {
             </div>
           </Reveal>
 
-          <motion.div layout className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <motion.div layout className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
             <AnimatePresence mode="popLayout">
               {filteredCountries.map((c) => (
                 <CountryCard key={c.name} c={c} />
@@ -1163,9 +1174,9 @@ const HomePage = () => {
       <section className="relative z-10 bg-[#131110]/60 px-5 py-16 sm:px-6 md:py-28">
         <div className="mx-auto max-w-7xl">
           <SectionHead eyebrow="Testimonials" title="Loved by teams shipping fast." />
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4">
             {TESTIMONIALS.map((t, i) => (
-              <Reveal key={t.name} delay={i * 0.06} className="h-full">
+              <Reveal key={t.name} delay={i * 0.06} className="w-[84%] shrink-0 snap-center sm:w-[60%] md:w-auto">
                 <GlassCard className="h-full p-6">
                   <div className="flex h-full flex-col">
                     <div className="flex items-center justify-between">
@@ -1263,9 +1274,9 @@ const HomePage = () => {
               <p className="mx-auto mt-5 max-w-md text-base text-[#9B948A] font-body sm:text-lg">
                 Get started with a real carrier-verified number in seconds.
               </p>
-              <Magnetic className="mt-9">
-                <Link to="/signup">
-                  <PrimaryBtn className="sm:px-9 sm:py-4">
+              <Magnetic className="mt-9 w-full sm:w-auto">
+                <Link to="/signup" className="block">
+                  <PrimaryBtn className="w-full sm:w-auto sm:px-9 sm:py-4">
                     Get your number now
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </PrimaryBtn>
@@ -1279,8 +1290,8 @@ const HomePage = () => {
 
       {/* Footer */}
       <footer className="relative z-10 border-t border-[#C9A24B]/15 bg-[#0F0D0C] px-5 py-14 sm:px-6">
-        <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 md:grid-cols-4 md:gap-12">
-          <div>
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-12">
+          <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2.5">
               <div
                 className="h-6 w-8 rounded-[3px]"

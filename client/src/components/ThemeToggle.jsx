@@ -3,7 +3,7 @@ import { Moon, Sun } from "lucide-react";
 
 const STORAGE_KEY = "smswinners-theme";
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ className = "" }) {
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem(STORAGE_KEY) === "light" ? "light" : "dark";
@@ -29,7 +29,7 @@ export default function ThemeToggle() {
       onClick={() => setTheme(isLight ? "dark" : "light")}
       aria-label={`Switch to ${isLight ? "dark" : "light"} mode`}
       title={`Switch to ${isLight ? "dark" : "light"} mode`}
-      className="theme-toggle fixed right-4 top-20 z-[100] flex h-11 w-11 items-center justify-center rounded-full border shadow-lg transition hover:scale-105 sm:right-6 sm:top-20"
+      className={`theme-toggle inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border shadow-sm transition hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 ${className}`}
     >
       {isLight ? <Moon size={19} /> : <Sun size={19} />}
     </button>

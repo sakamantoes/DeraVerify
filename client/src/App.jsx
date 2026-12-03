@@ -27,13 +27,11 @@ import UserSupport from "./pages/user/UserSupport.jsx";
 import AdminSupport from "./pages/Admin/AdminSupport.jsx";
 import TermsAndConditions from "./pages/termsAndConditions.jsx";
 import PrivacyPolicy from "./pages/privacy.jsx";
-import ThemeToggle from "./components/ThemeToggle.jsx";
 // import SiteNotWorking from  "./components/SiteNotWorking.jsx"
 
 const App = () => {
   return (
     <>
-      <ThemeToggle />
       <ToastContainer position="bottom-right" theme="colored" />
       {/* <SiteNotWorking /> */}
       <Routes>

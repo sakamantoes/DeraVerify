@@ -17,6 +17,7 @@ import useAuth from "../store/useAuth";
 import { logout } from "../service/auth.js";
 import NotificationBell from "../components/NotificationBell";
 import FloatingChat from "../components/FloatingChat";
+import ThemeToggle from "../components/ThemeToggle.jsx";
 
 const userNavItems = [
   { label: "Dashboard", to: "/f/dashboard", icon: Gauge },
@@ -197,6 +198,7 @@ const UserLayout = () => {
 
             {/* Right: notifications + user + logout */}
             <div className="flex items-center gap-2 sm:gap-3">
+              <ThemeToggle />
               <NotificationBell />
 
               <div className="hidden items-center gap-3 border-l border-white/30 pl-3 sm:flex">

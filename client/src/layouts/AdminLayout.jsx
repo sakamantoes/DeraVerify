@@ -13,6 +13,7 @@ import Sidebar from "../components/Sidebar";
 import useAuth from "../store/useAuth";
 import { logout } from "../service/auth.js";
 import { FaMoneyBill } from "react-icons/fa";
+import ThemeToggle from "../components/ThemeToggle.jsx";
 
 const adminNavItems = [
   { label: "Dashboard", to: "/a/dashboard", icon: Gauge },
@@ -174,6 +175,7 @@ const AdminLayout = () => {
 
             {/* Right: notifications + user + logout */}
             <div className="flex items-center gap-2 sm:gap-3">
+              <ThemeToggle />
               {/* <button
                 type="button"
                 aria-label="Notifications"
