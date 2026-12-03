@@ -184,17 +184,20 @@ const FloatingChat = () => {
                     </div>
                     <div className="flex-1 text-left">
                       <h4 className="text-white font-semibold">WhatsApp</h4>
-                      <p className="text-gray-400 text-sm">Chat with our support team</p>
+                      <p className="text-gray-400 text-sm">Join our WhatsApp community</p>
                     </div>
                     <span className="text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity">
                       →
                     </span>
                   </motion.button>
                   <a
-                    href="tel:+2347069306828"
+                    href="https://wa.me/2347069306828"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
                   >
-                    Call support: 0706 930 6828
+                    <FaWhatsapp aria-hidden="true" />
+                    Chat support on WhatsApp
                   </a>
                 </div>
 
