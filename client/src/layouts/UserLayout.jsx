@@ -204,7 +204,7 @@ const UserLayout = () => {
               <div className="hidden items-center gap-3 border-l border-white/30 pl-3 sm:flex">
                 <div
                   aria-hidden="true"
-                  className="flex h-9 w-9 shrink-0 select-none items-center justify-center rounded-lg bg-gradient-to-br from-gold-500 to-gold-700 text-sm font-bold text-white"
+                  className="flex h-9 w-9 shrink-0 select-none items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-blue-700 text-sm font-bold text-white"
                 >
                   {initial}
                 </div>
