@@ -19,7 +19,7 @@ export const env = {
   resend_api: process.env.RESEND_API_KEY,
   client_url: process.env.CLIENT_URL,
   sms_pool_api_key: process.env.SMS_POOL_API_KEY,
-  quest_api_secret: process.env.QUEST_API_SECRET, 
+  quest_api_secret: process.env.QUEST_API_SECRET,
   internal_api_secret: process.env.INTERNAL_API_SECRET,
   ctex_api_key: process.env.CTEX_API_KEY,
   ctex_webhook_secret: process.env.CTEX_WEBHOOK_SECRET,
@@ -30,4 +30,10 @@ export const env = {
     process.env.ctex_api_base ||
     "https://api.ctex.online/api/v1",
   frontend_url: process.env.FRONTEND_URL,
+  just_verified_api_key:
+    process.env.JUST_VERIFIED_API_KEY || process.env.JUST_VERIFIED_API_KEY,
+  just_verified_webhook_secret: process.env.JUST_VERIFIED_WEBHOOK_SECRET,
+  justVerifyBoostBaseUrl:
+    process.env.JUSTVERIFYBOOST_BASE_URL ||
+    "https://server.justverifyboost.com/api/v2",
 };

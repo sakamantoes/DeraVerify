@@ -11,7 +11,7 @@ const purchaseReceiptSchema = new mongoose.Schema(
 
     purchaseType: {
       type: String,
-      enum: ["LOG", "OTP", "OTP_REFUND"],
+      enum: ["LOG", "ACCOUNT", "OTP", "OTP_REFUND"],
       required: true,
     },
 
@@ -23,7 +23,7 @@ const purchaseReceiptSchema = new mongoose.Schema(
 
     itemModel: {
       type: String,
-      enum: ["Log", "OtpOrder"],
+      enum: ["AccountOrder", "Log", "OtpOrder"],
       required: true,
     },
 

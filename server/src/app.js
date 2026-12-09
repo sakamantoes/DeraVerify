@@ -15,6 +15,9 @@ import CronJob from "../cron-job.js";
 import compression from "compression";
 import SMSPOOLCRON from "../smspool-cron.js";
 import DaisyCron from "../daisy-cron.js";
+import accountRoutes from "./routes/account.routes.js";
+import { syncJustVerifyBoostAccounts } from "../justverified-cron.js";
+import { verifyInternalSecret } from "./middleware/verifyInternalSecret.js";
 
 const app = express();
 
@@ -47,10 +50,25 @@ app.use("/api/user", userRoutes);
 app.use("/api/notification", notificationRoute);
 app.use("/api/admin", adminRoutes);
 app.use("/api/support", supportRoute);
+app.use("/api/accounts", accountRoutes);
 
-app.get("/cron-jobs", async(req, res) => {
-  await CronJob();
-  res.status(200).send("SMSBOWER Cron Job Ran");
+app.get("/cron-jobs", verifyInternalSecret, async (req, res, next) => {
+  try {
+    const [accountSync, smsBowerSync] = await Promise.all([
+      syncJustVerifyBoostAccounts(),
+      CronJob(),
+    ]);
+    if (smsBowerSync?.error) {
+      throw new Error(`SMSBOWER cron job failed: ${smsBowerSync.error}`);
+    }
+    res.status(200).json({
+      success: true,
+      accountSync,
+      smsBowerSync,
+    });
+  } catch (error) {
+    next(error);
+  }
 });
 
 app.get("/smspool", async (req, res) => {

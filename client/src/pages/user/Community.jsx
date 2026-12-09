@@ -1,28 +1,69 @@
-import { MessageCircle } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Search, ShoppingBag, RefreshCw, PackageOpen } from "lucide-react";
+import { toast } from "react-toastify";
+import { buyAccountListing, getAccountListings, getAccountOrders } from "../../service/accounts.js";
 
-const WHATSAPP_COMMUNITY_URL = "https://chat.whatsapp.com/HPT5a2mtvgQExF3V7rpJXg";
+const naira = (value) => `₦${Number(value || 0).toLocaleString("en-NG", { minimumFractionDigits: 2 })}`;
 
 export default function Community() {
+  const [listings, setListings] = useState([]);
+  const [orders, setOrders] = useState([]);
+  const [search, setSearch] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [busyId, setBusyId] = useState("");
+
+  const refresh = useCallback(async () => {
+    setLoading(true);
+    try {
+      const [listingResult, orderResult] = await Promise.all([
+        getAccountListings({ name: search }),
+        getAccountOrders(),
+      ]);
+      setListings(listingResult.data || []);
+      setOrders(orderResult.data || []);
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Could not load account products");
+    } finally { setLoading(false); }
+  }, [search]);
+
+  useEffect(() => { refresh(); }, [refresh]);
+
+  const purchase = async (listing) => {
+    const quantity = 1;
+    if (!window.confirm(`Buy 1 ${listing.name} for ${naira(listing.sellingPrice)}?`)) return;
+    setBusyId(listing._id);
+    try {
+      const result = await buyAccountListing(listing._id, quantity);
+      toast.success(result.message || "Purchase submitted");
+      await refresh();
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Purchase failed");
+    } finally { setBusyId(""); }
+  };
+
   return (
-    <div className="mx-auto flex max-w-2xl items-center justify-center">
-      <div className="flex h-[400px] w-full flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/5 p-8 text-center shadow-md">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
-          <MessageCircle size={26} />
+    <div className="mx-auto max-w-6xl space-y-8 text-white">
+      <section className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-7">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div><p className="text-sm text-gray-400">Account marketplace</p><h2 className="mt-1 text-2xl font-bold">Browse account products</h2><p className="mt-2 text-sm text-gray-400">Choose an available product and pay from your wallet.</p></div>
+          <button onClick={refresh} className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-3 py-2 text-sm hover:bg-white/10"><RefreshCw size={15}/>Refresh</button>
         </div>
-        <p className="mx-auto mt-5 max-w-md text-base font-bold leading-6 text-gray-400 sm:text-lg">
-          Join our community to purchase all social media logs at affordable
-          prices.
-        </p>
-        <a
-          href={WHATSAPP_COMMUNITY_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-gold-light to-gold-dark px-6 text-sm font-semibold text-white shadow-lg shadow-gold-light/20 transition-transform hover:scale-[1.02] active:scale-95"
-        >
-          <MessageCircle size={16} />
-          Join WhatsApp Community
-        </a>
-      </div>
+        <label className="mt-6 flex max-w-md items-center gap-2 rounded-xl border border-white/10 bg-black/20 px-3"><Search size={17} className="text-gray-400"/><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search products" className="h-11 w-full bg-transparent text-sm outline-none placeholder:text-gray-500" /></label>
+      </section>
+
+      {loading ? <p className="py-8 text-center text-sm text-gray-400">Loading products…</p> : listings.length === 0 ? (
+        <div className="rounded-2xl border border-white/10 bg-white/[0.03] py-12 text-center text-gray-400"><PackageOpen className="mx-auto mb-3"/><p>No account products are currently available.</p></div>
+      ) : <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{listings.map((listing) => (
+        <article key={listing._id} className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+          <div className="flex-1"><div className="flex items-start justify-between gap-3"><h3 className="font-semibold">{listing.name}</h3><span className="shrink-0 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs text-emerald-300">{listing.quantity} available</span></div><p className="mt-2 text-sm text-gray-400">{listing.category || listing.productType}</p>{listing.description && <p className="mt-3 line-clamp-3 text-sm text-gray-400">{listing.description}</p>}</div>
+          <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/10 pt-4"><strong>{naira(listing.sellingPrice)}</strong><button disabled={busyId === listing._id} onClick={() => purchase(listing)} className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold hover:bg-blue-500 disabled:opacity-50"><ShoppingBag size={15}/>{busyId === listing._id ? "Processing…" : "Buy 1"}</button></div>
+        </article>
+      ))}</div>}
+
+      <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6">
+        <h3 className="text-lg font-semibold">Your account orders</h3>
+        {orders.length === 0 ? <p className="mt-4 text-sm text-gray-400">Your purchases will appear here.</p> : <div className="mt-4 divide-y divide-white/10">{orders.map((order) => <div key={order._id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm"><div><p className="font-medium">{order.accountListingId?.name || "Account product"}</p><p className="mt-1 text-xs text-gray-400">{order.receiptNo} · {new Date(order.createdAt).toLocaleString()}</p></div><div className="text-right"><p>{naira(order.amount)}</p><p className="mt-1 capitalize text-xs text-gray-400">{order.purchaseStatus} · {order.deliveryStatus}</p></div></div>)}</div>}
+      </section>
     </div>
   );
 }
