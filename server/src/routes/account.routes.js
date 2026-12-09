@@ -1,10 +1,13 @@
 import { Router } from "express";
 import {
-  buyAccountListing,
-  getActiveAccountListings,
-  getAccountListingsForAdmin,
-  getMyAccountOrders,
-  updateAccountListingSellingPrice,
+  buyActiveLogs,
+  getAccountOrderById,
+  getActivePlatformLogs,
+  getAllAccountOrders,
+  getAllPlatformLogs,
+  getUserAccountOrderById,
+  getUserAccountOrders,
+  updatePlatformLogSellingPrice,
 } from "../controller/account.controller.js";
 import authMiddleware, {
   validateAdminRole,
@@ -19,7 +22,7 @@ router.get(
   "/listings",
   authMiddleware,
   validateUserRole,
-  getActiveAccountListings,
+  getActivePlatformLogs,
 );
 router.post(
   "/purchase",
@@ -27,23 +30,34 @@ router.post(
   validateUserRole,
   [
     body("logId").isMongoId().withMessage("A valid listing ID is required"),
-    body("quantity").isInt({ min: 1 }).withMessage("Quantity must be at least 1"),
+    body("quantity")
+      .isInt({ min: 1 })
+      .withMessage("Quantity must be at least 1")
+      .toInt(),
   ],
   validateData,
-  buyAccountListing,
+  buyActiveLogs,
 );
 router.get(
   "/orders",
   authMiddleware,
   validateUserRole,
-  getMyAccountOrders,
+  getUserAccountOrders,
+);
+router.get(
+  "/orders/:id",
+  authMiddleware,
+  validateUserRole,
+  param("id").isMongoId().withMessage("A valid order ID is required"),
+  validateData,
+  getUserAccountOrderById,
 );
 
 router.get(
   "/admin/listings",
   authMiddleware,
   validateAdminRole,
-  getAccountListingsForAdmin,
+  getAllPlatformLogs,
 );
 router.patch(
   "/admin/listings/:id/price",
@@ -60,7 +74,21 @@ router.patch(
       .toFloat(),
   ],
   validateData,
-  updateAccountListingSellingPrice,
+  updatePlatformLogSellingPrice,
+);
+router.get(
+  "/admin/orders",
+  authMiddleware,
+  validateAdminRole,
+  getAllAccountOrders,
+);
+router.get(
+  "/admin/orders/:id",
+  authMiddleware,
+  validateAdminRole,
+  param("id").isMongoId().withMessage("A valid order ID is required"),
+  validateData,
+  getAccountOrderById,
 );
 
 export default router;

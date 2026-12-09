@@ -8,6 +8,7 @@ import {
   Wallet,
   X,
   Users,
+  ShoppingBag,
 } from "lucide-react";
 import Sidebar from "../components/Sidebar";
 import useAuth from "../store/useAuth";
@@ -20,6 +21,7 @@ const adminNavItems = [
   { label: "Users Management", to: "/a/users", icon: Users },
   { label: "Services & Price Control", to: "/a/numbers", icon: Phone },
   { label: "OTP Orders", to: "/a/otp-orders", icon: Inbox },
+  { label: "Account Marketplace", to: "/a/account-products", icon: ShoppingBag },
   { label: "Payment Tracking", to: "/a/deposits", icon: Wallet },
 ];
 
@@ -30,6 +32,7 @@ const adminPageTitles = {
   users: "Users Management",
   numbers: "Services & Price Control",
   "otp-orders": "OTP Orders",
+  "account-products": "Account Marketplace",
   deposits: "Payment Tracking",
   support: "Support",
 };
