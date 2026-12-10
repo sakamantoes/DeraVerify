@@ -17,7 +17,6 @@ import SMSPOOLCRON from "../smspool-cron.js";
 import DaisyCron from "../daisy-cron.js";
 import accountRoutes from "./routes/account.routes.js";
 import { syncJustVerifyBoostAccounts } from "../justverified-cron.js";
-import { verifyInternalSecret } from "./middleware/verifyInternalSecret.js";
 
 const app = express();
 
