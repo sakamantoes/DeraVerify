@@ -645,7 +645,6 @@ export const buyActiveLogs = async (req, res, next) => {
   let order = null;
   let walletTransaction = null;
   let receipt = null;
-  let chargeInKobo;
 
   try {
     if (!user) {
@@ -681,9 +680,8 @@ export const buyActiveLogs = async (req, res, next) => {
     }
 
     const amount = log.sellingPrice * quantity;
-    chargeInKobo = Math.round(amount * 100);
 
-    if (isUser.walletBalance < chargeInKobo) {
+    if (isUser.walletBalance < amount) {
       res.statusCode = 400;
       throw new Error("Insufficent Funds");
     }
@@ -691,8 +689,8 @@ export const buyActiveLogs = async (req, res, next) => {
     await session.withTransaction(async () => {
       const balanceBefore = isUser.walletBalance;
       const deductedUser = await User.findOneAndUpdate(
-        { _id: isUser._id, walletBalance: { $gte: chargeInKobo } },
-        { $inc: { walletBalance: -chargeInKobo } },
+        { _id: isUser._id, walletBalance: { $gte: amount } },
+        { $inc: { walletBalance: -amount } },
         { new: true, session },
       );
 
@@ -742,7 +740,7 @@ export const buyActiveLogs = async (req, res, next) => {
           {
             userId: isUser._id,
             type: "PURCHASE",
-            amount: chargeInKobo,
+            amount,
             currency: "NGN",
             provider: log.provider,
             status: "PENDING",
@@ -765,8 +763,8 @@ export const buyActiveLogs = async (req, res, next) => {
             amount,
             receiptNo,
             status: "PENDING",
-            balanceBefore: balanceBefore / 100,
-            balanceAfter: deductedUser.walletBalance / 100,
+            balanceBefore,
+            balanceAfter: deductedUser.walletBalance,
             description: "Active account purchase",
           },
         ],
@@ -916,7 +914,7 @@ export const buyActiveLogs = async (req, res, next) => {
 
     //   const refundedUser = await User.findOneAndUpdate(
     //     { _id: isUser._id },
-    //     { $inc: { walletBalance: chargeInKobo } },
+    //     { $inc: { walletBalance: amount } },
     //     { new: true, session },
     //   );
 
@@ -927,13 +925,13 @@ export const buyActiveLogs = async (req, res, next) => {
     //       {
     //         userId: isUser._id,
     //         type: "REFUND",
-    //         amount: chargeInKobo,
+    //         amount,
     //         currency: "NGN",
     //         provider: log.provider,
     //         status: "SUCCESS",
     //         referenceId: `${receiptNo}-refund`,
     //         orderId: order._id.toString(),
-    //         balanceBefore: refundedUser.walletBalance - chargeInKobo,
+    //         balanceBefore: refundedUser.walletBalance - amount,
     //         balanceAfter: refundedUser.walletBalance,
     //       },
     //     ],
