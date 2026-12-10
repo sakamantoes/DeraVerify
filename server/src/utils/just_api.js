@@ -2,7 +2,7 @@ import axios from "axios";
 import { env } from "../config/constant.js";
 
 export const assertJustVerifyBoostConfigured = () => {
-  if (!env.justVerifyBoostApiKey) {
+  if (!env.just_verified_api_key) {
     throw new Error(
       "JustVerifyBoost API key is missing; configure JUSTVERIFYBOOST_API_KEY or JUST_VERIFIED_API_KEY",
     );
@@ -12,8 +12,8 @@ export const assertJustVerifyBoostConfigured = () => {
 const just_verified_api = axios.create({
   baseURL: env.justVerifyBoostBaseUrl,
   headers: {
-    ...(env.justVerifyBoostApiKey
-      ? { Authorization: `Bearer ${env.justVerifyBoostApiKey}` }
+    ...(env.just_verified_api_key
+      ? { Authorization: `Bearer ${env.just_verified_api_key}` }
       : {}),
     "Content-Type": "application/json",
   },

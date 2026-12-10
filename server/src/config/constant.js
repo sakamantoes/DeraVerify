@@ -31,7 +31,7 @@ export const env = {
     "https://api.ctex.online/api/v1",
   frontend_url: process.env.FRONTEND_URL,
   just_verified_api_key:
-    process.env.JUST_VERIFIED_API_KEY || process.env.JUST_VERIFIED_API_KEY,
+    process.env.JUSTVERIFYBOOST_API_KEY || process.env.JUSTVERIFYBOOST_API_KEY,
   just_verified_webhook_secret: process.env.JUST_VERIFIED_WEBHOOK_SECRET,
   justVerifyBoostBaseUrl:
     process.env.JUSTVERIFYBOOST_BASE_URL ||
