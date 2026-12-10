@@ -5,6 +5,22 @@ import { buyAccountListing, getAccountListings, getAccountOrders } from "../../s
 
 const naira = (value) => `₦${Number(value || 0).toLocaleString("en-NG", { minimumFractionDigits: 2 })}`;
 const getListingCategory = (listing) => listing.category?.trim() || listing.productType || "Other";
+const getOrderCredentials = (order) => {
+  const credentialItems = Array.isArray(order.credentialItems) ? order.credentialItems : [];
+  const hasCredentialValues = (item) =>
+    item &&
+    Object.entries(item).some(
+      ([field, value]) => field !== "label" && String(value ?? "").trim(),
+    );
+  const credentials = hasCredentialValues(order.credentials)
+    ? [
+        { ...(credentialItems[0]?.label ? { label: credentialItems[0].label } : {}), ...order.credentials },
+        ...credentialItems.slice(1),
+      ]
+    : credentialItems;
+
+  return credentials.filter(hasCredentialValues);
+};
 
 const getAllAccountListings = async () => {
   const listings = [];
@@ -137,7 +153,58 @@ export default function Community() {
 
       <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6">
         <h3 className="text-lg font-semibold">Your account orders</h3>
-        {orders.length === 0 ? <p className="mt-4 text-sm text-gray-400">Your purchases will appear here.</p> : <div className="mt-4 divide-y divide-white/10">{orders.map((order) => <div key={order._id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm"><div><p className="font-medium">{order.accountListingId?.name || "Account product"}</p><p className="mt-1 text-xs text-gray-400">{order.receiptNo} · {new Date(order.createdAt).toLocaleString()}</p></div><div className="text-right"><p>{naira(order.amount)}</p><p className="mt-1 capitalize text-xs text-gray-400">{order.purchaseStatus} · {order.deliveryStatus}</p></div></div>)}</div>}
+        {orders.length === 0 ? (
+          <p className="mt-4 text-sm text-gray-400">Your purchases will appear here.</p>
+        ) : (
+          <div className="mt-4 divide-y divide-white/10">
+            {orders.map((order) => {
+              const credentials = getOrderCredentials(order);
+
+              return (
+                <article key={order._id} className="py-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+                    <div>
+                      <p className="font-medium">{order.accountListingId?.name || "Account product"}</p>
+                      <p className="mt-1 text-xs text-gray-400">{order.receiptNo} · {new Date(order.createdAt).toLocaleString()}</p>
+                    </div>
+                    <div className="text-right">
+                      <p>{naira(order.amount)}</p>
+                      <p className="mt-1 capitalize text-xs text-gray-400">{order.purchaseStatus} · {order.deliveryStatus}</p>
+                    </div>
+                  </div>
+                  {order.deliveryStatus === "delivered" && (
+                    credentials.length > 0 ? (
+                      <details className="mt-3 rounded-xl border border-white/10 bg-black/20">
+                        <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-blue-300 hover:text-blue-200">
+                          View account credentials
+                        </summary>
+                        <div className="grid gap-3 border-t border-white/10 p-4 sm:grid-cols-2">
+                          {credentials.map((item, index) => (
+                            <div key={item.label || index} className="rounded-lg border border-white/10 bg-white/[0.03] p-3">
+                              <h4 className="mb-3 text-sm font-semibold">{item.label || `Account ${index + 1}`}</h4>
+                              <dl className="space-y-2">
+                                {Object.entries(item)
+                                  .filter(([field, value]) => field !== "label" && String(value ?? "").trim())
+                                  .map(([field, value]) => (
+                                    <div key={field}>
+                                      <dt className="text-xs capitalize text-gray-400">{field.replace(/([A-Z])/g, " $1")}</dt>
+                                      <dd className="break-all font-mono text-sm text-white">{value}</dd>
+                                    </div>
+                                  ))}
+                              </dl>
+                            </div>
+                          ))}
+                        </div>
+                      </details>
+                    ) : (
+                      <p className="mt-3 text-sm text-gray-400">Account credentials are not available yet. Refresh your orders shortly.</p>
+                    )
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        )}
       </section>
     </div>
   );
