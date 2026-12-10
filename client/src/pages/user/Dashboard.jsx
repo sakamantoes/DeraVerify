@@ -12,6 +12,7 @@ import {
   Settings,
   ShieldCheck,
   Smartphone,
+  Store,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -68,6 +69,7 @@ const quickActions = [
   { label: "View Deposits", icon: CreditCard, to: "/f/deposits" },
   { label: "View Receipts", icon: ReceiptText, to: "/f/receipts" },
   { label: "Settings", icon: Settings, to: "/f/settings" },
+  {label: "Buy Account", icon: Store, to: "/f/community" },
 ];
 
 export default function Dashboard() {
