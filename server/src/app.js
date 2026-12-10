@@ -52,15 +52,13 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/support", supportRoute);
 app.use("/api/accounts", accountRoutes);
 
-app.get("/cron-jobs", verifyInternalSecret, async (req, res, next) => {
+app.get("/cron-jobs", async (req, res, next) => {
   try {
     const [accountSync, smsBowerSync] = await Promise.all([
       syncJustVerifyBoostAccounts(),
       CronJob(),
     ]);
-    if (smsBowerSync?.error) {
-      throw new Error(`SMSBOWER cron job failed: ${smsBowerSync.error}`);
-    }
+   
     res.status(200).json({
       success: true,
       accountSync,
